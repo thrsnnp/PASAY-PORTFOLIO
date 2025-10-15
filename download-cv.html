@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASAY PORTFOLIO</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #647FBC, #91ADC8, #AED6CF, #FAFDD6);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: linear-gradient(135deg, #383737, #2e2e2e, #515050);
+            color: white;
+        }
+
+        /* NAVBAR */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-left h1 {
+            font-size: 35px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* DARK MODE BUTTON */
+        #theme-toggle {
+            background-color: #3b4b70;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            background-color: #FAFDD6;
+            color: black;
+        }
+
+        /* LANGUAGE DROPDOWN */
+        .language-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-btn {
+            background-color: #3b4b70;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background-color: #FAFDD6;
+            color: black;
+        }
+
+        .lang-menu {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            background-color: white;
+            color: black;
+            min-width: 120px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .lang-menu a {
+            display: block;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        .lang-menu a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .language-dropdown:hover .lang-menu {
+            display: block;
+        }
+
+        /* NAV LINKS */
+        .home_choices {
+            display: flex;
+            gap: 90px;
+        }
+
+        .home_choices a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        .home_choices a:hover {
+            color: black;
+        }
+
+        /* White box */
+        .white-box2 {
+            background-color: #e8eef9;
+            color: black;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        body.dark-mode .white-box2 {
+            background-color: #5c677d;
+            color: white;
+        }
+
+        .other h1 {
+            font-size: 28px;
+            cursor: pointer;
+            text-align: center;
+            color: #3b4b70;
+            text-shadow: 1px 1px 4px rgba(100, 127, 188, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .other h1:hover {
+            transform: scale(1.05);
+            color: #647FBC;
+        }
+
+        body.dark-mode .other h1 {
+            color: #c8d4f0;
+        }
+
+        /* Hidden color section */
+        #colorSection {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* Color Box */
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: #647FBC;
+            margin: 20px auto;
+            border-radius: 15px;
+            border: 2px solid #3b4b70;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Change Color Button */
+        #changeColorBtn {
+            background-color: #3b4b70;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #changeColorBtn:hover {
+            background-color: #647FBC;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <div class="nav-left">
+            <h1>PASAY</h1>
+            <div class="nav-buttons">
+                <button id="theme-toggle">🌙</button>
+
+                <div class="language-dropdown">
+                    <button class="lang-btn">Language</button>
+                    <div class="lang-menu">
+                        <a href="#">English</a>
+                        <a href="#">Filipino</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="home_choices">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contacts.html">Contact</a>
+        </nav>
+    </div>
+
+    <div class="white-box2">
+        <div class="other">
+            <h1 id="toggleColorSection">CHANGE COLORS</h1>
+        </div>
+
+        <!-- COLOR BOX + BUTTON (hidden initially) -->
+        <div id="colorSection">
+            <div id="colorBox"></div>
+            <button id="changeColorBtn">Change Box Color</button>
+        </div>
+    </div>
+
+    <!-- DARK MODE JS -->
+    <script src="darkMode.js"></script>
+
+    <!-- SHOW/HIDE SECTION + COLOR CHANGE -->
+    <script>
+        const toggleColorSection = document.getElementById('toggleColorSection');
+        const colorSection = document.getElementById('colorSection');
+        const colorBox = document.getElementById('colorBox');
+        const changeBtn = document.getElementById('changeColorBtn');
+
+        const colors = ['#647FBC', '#91ADC8', '#AED6CF', '#FAFDD6'];
+        let currentIndex = 0;
+
+        // Toggle section show/hide when "CHANGE COLORS" is clicked
+        toggleColorSection.addEventListener('click', () => {
+            colorSection.style.display =
+                (colorSection.style.display === 'none' || colorSection.style.display === '')
+                ? 'block'
+                : 'none';
+        });
+
+        // Change box color
+        changeBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % colors.length;
+            colorBox.style.backgroundColor = colors[currentIndex];
+        });
+    </script>
+</body>
+</html>

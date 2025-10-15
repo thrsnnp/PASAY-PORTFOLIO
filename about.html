@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT ME |  PORTFOLIO</title>
+    <style>
+        * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #647FBC, #91ADC8, #AED6CF, #FAFDD6);
+            color: white;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+
+        /* DARK MODE */
+        body.dark-mode {
+        background: linear-gradient(135deg, #383737, #2e2e2e, #515050);
+        color: white;
+        }
+
+        /* NAVBAR */
+        .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        }
+
+        .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        }
+
+        .nav-left h1 {
+        font-size: 35px;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-buttons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        }
+
+        /* DARK MODE BUTTON */
+        #theme-toggle {
+        background-color: #3b4b70;
+        color: white;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 20px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+        background-color: #FAFDD6;
+        color: black;
+        }
+
+        /* LANGUAGE DROPDOWN */
+        .language-dropdown {
+        position: relative;
+        display: inline-block;
+        }
+
+        .lang-btn {
+        background-color: #3b4b70;
+        color: white;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 20px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .lang-btn:hover {
+        background-color: #FAFDD6;
+        color: black;
+        }
+
+        .lang-menu {
+        display: none;
+        position: absolute;
+        top: 110%;
+        left: 0;
+        background-color: white;
+        color: black;
+        min-width: 120px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        border-radius: 5px;
+        overflow: hidden;
+        z-index: 100;
+        }
+
+        .lang-menu a {
+        display: block;
+        padding: 8px 12px;
+        text-decoration: none;
+        color: black;
+        font-size: 14px;
+        }
+
+        .lang-menu a:hover {
+        background-color: #f0f0f0;
+        }
+
+        .language-dropdown:hover .lang-menu {
+        display: block;
+        }
+
+        /* NAV LINKS */
+        .home_choices {
+        display: flex;
+        gap: 90px;
+        }
+
+        .home_choices a {
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        }
+
+        .home_choices a:hover {
+        color: black;
+        }
+
+        .white-box {
+        background-color: #e8eef9;
+        color: black;
+        padding: 30px;
+        border-radius: 20px;
+        width: 80%;
+        margin: 70px auto;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-container {
+        display: flex;               /* side-by-side layout */
+        align-items: center;         /* vertically center pic and text */
+        gap: 20px;                   /* space between pic and text */
+        }
+
+        .prof-pic {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 6px solid #647FBC;
+        overflow: hidden;
+        flex-shrink: 0;              /* prevent shrinking */
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .prof-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+
+        .prof-pic:hover {
+        transform: scale(1.1);
+        border-color: #3b4b70;
+        cursor: pointer;
+        }
+
+        .about-text p {
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 22px;
+            color: rgb(67, 58, 58);
+            text-shadow: 2px 2px 4px rgba(6, 128, 228, 0.3);
+            text-align: center;
+            padding-right: 80px;
+        }
+
+        .highlight-name {
+            font-size: 28px;
+            font-weight: 900;
+            color: #3b4b70;
+            text-shadow: 2px 2px 6px rgba(100, 127, 188, 0.4);
+            font-family: 'Georgia', serif;
+            display: inline-block; /* important for transform to work cleanly */
+            transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .highlight-name:hover {
+            transform: scale(1.1); /* zoom effect */
+            color: #647FBC;
+            text-shadow: 0 0 10px rgba(100, 127, 188, 0.8);
+            cursor: pointer;
+        }
+
+       /* DARK MODE for White Box */
+        body.dark-mode .white-box {
+            background-color: #5c677d;
+            color: white;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode .about-text p {
+            color: rgb(232, 218, 218);
+            text-shadow: 2px 2px 4px rgba(6, 128, 228, 0.3);
+        }
+
+        body.dark-mode .highlight-name {
+            color: #adb9d5;
+            text-shadow: 2px 2px 6px rgba(142, 157, 191, 0.4);
+        }
+
+        body.dark-mode .highlight-name:hover {
+            color: rgb(162, 204, 232);
+            text-shadow: 0 0 10px rgba(100, 127, 188, 0.8);
+        }
+
+        .prof-pic:hover img {
+            transform: scale(1.1);             /* Zoom image slightly too */
+        }
+
+        #header {
+            margin-top: 80px;
+        }
+
+        .skills {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .skills h1 {
+            text-align: center; 
+            margin-top: 30px; 
+            margin-bottom: 20px; 
+            letter-spacing: 5px; 
+            font-size: 40px;
+            font-weight: 1000;
+            color: #647FBC;
+            text-shadow: 0 0 10px rgba(100, 127, 188, 0.8);
+        }
+
+        .p-languages {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .p-languages img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 4px solid #647FBC;   /* 🟦 same border color */
+            border-radius: 10%;          /* 🟡 make it circular */
+            padding: 5px;                /* 📝 optional spacing inside border */
+            background-color: white;     /* ✨ makes it pop against the border */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .p-languages img:hover {
+            transform: scale(1.1);        /* zoom effect */
+            border-color: #3b4b70;       /* darker border when hovered */
+            cursor: pointer;
+        }
+
+        /* SKILLS-DARK MODE */
+        body.dark-mode .skills h1 {
+            color: #b9c9ee;
+            text-shadow: 0 0 10px rgba(23, 61, 148, 0.8);
+        }
+
+        .platform {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .platform h1 {
+            text-align: center; 
+            margin-top: 30px; 
+            margin-bottom: 20px; 
+            letter-spacing: 5px; 
+            font-size: 40px;
+            font-weight: 1000;
+            color: #647FBC;
+            text-shadow: 0 0 10px rgba(100, 127, 188, 0.8);
+        }
+
+        .platform {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .platform img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 4px solid #647FBC;   /* 🟦 same border color */
+            border-radius: 10%;          /* 🟡 make it circular */
+            padding: 5px;                /* 📝 optional spacing inside border */
+            background-color: white;     /* ✨ makes it pop against the border */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .platform img:hover {
+            transform: scale(1.1);        /* zoom effect */
+            border-color: #3b4b70;       /* darker border when hovered */
+            cursor: pointer;
+        }
+
+        /* SKILLS-DARK MODE */
+        body.dark-mode .platform h1 {
+            color: #b9c9ee;
+            text-shadow: 0 0 10px rgba(23, 61, 148, 0.8);
+        }
+
+    </style>
+    </head>
+
+    <body>
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <div class="nav-left">
+        <h1>PASAY</h1>
+        <div class="nav-buttons">
+            <button id="theme-toggle">🌙</button>
+
+            <div class="language-dropdown">
+            <button class="lang-btn">Language</button>
+            <div class="lang-menu">
+                <a href="#">English</a>
+                <a href="#">Filipino</a>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <nav class="home_choices">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contacts.html">Contact</a>
+        </nav>
+    </div>
+
+    <div class="white-box">
+    <!-- About Section -->
+    <div class="about-container">
+        <div class="prof-pic">
+        <img src="images/profile.jpg" alt="prof-pic">
+        </div>
+        <div class="about-text">
+        <p>Hey there! I’m <span class="highlight-name">Therese Ann Pasay</span>,<br>
+            and I love creating websites that feel alive. Coding, designing,
+            and experimenting with layouts are my favorite things. When I’m not in front of my laptop, I enjoy
+            reading, exploring new hobbies, or learning new tech tricks.
+        </p>
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="skills">
+        <h1>SKILLS</h1>
+        <div class="p-languages">
+        <img src="images/c.png" alt="c">
+        <img src="images/java.svg" alt="java">
+        <img src="images/javaS.png" alt="javaS">
+        <img src="images/html.png" alt="html">
+        <img src="images/css.png" alt="css">
+        </div>
+    </div>
+
+    <!-- Platforms Section -->
+    <div class="platform">
+        <h1>PLATFORMS</h1>
+        <div class="p-languages">
+        <img src="images/vs.jpeg" alt="c">
+        <img src="images/android-studio.png" alt="java">
+        <img src="images/github.jpg" alt="javaS">
+        <img src="images/figma.png" alt="html">
+        </div>
+    </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR DARK MODE -->
+    <script src="darkMode.js"></script>
+</body>
+</html>
